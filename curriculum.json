@@ -1,0 +1,1748 @@
+{
+  "language": "C",
+  "worlds": [
+    {
+      "world_id": 1,
+      "name": "Boot Sector Meadow",
+      "subtitle": "Awakening in Synthetica",
+      "story_summary": "The outer meadows of Synthetica have lost their startup signals. Learn how C programs and typed memory variables bring a digital world to life.",
+      "primary_hex": "#00E5FF",
+      "accent_hex": "#00FFA3",
+      "level_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "world_id": 2,
+      "name": "Operator Forge",
+      "subtitle": "Bridges of Logic",
+      "story_summary": "Molten code rivers and logic gates block the Forge. Master C arithmetic, logical operators, and if/else branching to lower the drawbridge.",
+      "primary_hex": "#FF9100",
+      "accent_hex": "#FFEA00",
+      "level_numbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "world_id": 3,
+      "name": "Loop Labyrinth",
+      "subtitle": "Clockwork & Sequences",
+      "story_summary": "The Clockwork Maze spins out of sync. Use C loops and contiguous arrays to stabilize the five turbines and unlock the crystal vaults.",
+      "primary_hex": "#7C4DFF",
+      "accent_hex": "#00E5FF",
+      "level_numbers": [
+        5,
+        6
+      ]
+    },
+    {
+      "world_id": 4,
+      "name": "Data Spire",
+      "subtitle": "Functions & Memory Pointers",
+      "story_summary": "High inside the Data Spire, modular C functions and raw memory pointers unlock direct control over Synthetica's energy relays.",
+      "primary_hex": "#E040FB",
+      "accent_hex": "#64FFDA",
+      "level_numbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "world_id": 5,
+      "name": "Core Citadel",
+      "subtitle": "Structures & Final Restoration",
+      "story_summary": "At the summit of Synthetica, bundle hero data with C structs and unite every C skill to purge the Null-Blight forever.",
+      "primary_hex": "#FF3D71",
+      "accent_hex": "#FFD600",
+      "level_numbers": [
+        9,
+        10
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level_number": 1,
+      "world_id": 1,
+      "title": "Introduction to Programming",
+      "topic": "C Structure, main() & printf()",
+      "story_chapter_title": "Chapter 1: Signal in the Dark",
+      "story_opening": "Cyra-C wakes in Boot Sector Meadow. The sky flickers with static—the Null-Blight has silenced the meadow's beacon towers. Bit-Spark hovers beside you: 'Cyra! Write a C program with stdio.h and main() to broadcast two boot signals!'",
+      "story_epilogue": "Cyan light surges up the beacon! Green digital grass ripples across Boot Sector Meadow as your first C program echoes toward the horizon.",
+      "concept_explanation": "Every C program begins execution inside int main(void) { ... } and ends with return 0;. Including #include <stdio.h> gives access to printf(\"text\\n\");, which prints text in exact top-to-bottom sequence. Every statement ends with a semicolon (;).",
+      "real_world_example": "Just like a rocket launch checklist: each instruction runs in order, and missing a semicolon is like leaving a step incomplete.",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    printf(\"Power On\\n\");\n    printf(\"Beacon Ready\\n\");\n    return 0;\n}",
+      "xp_reward": 120,
+      "coin_reward": 60,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 3,
+            "y": 2
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "npc_name": "Bit-Spark",
+        "npc_line": "Clear the red bug tile and reach the Terminal to run your first C printf() sequence!"
+      },
+      "questions": [
+        {
+          "id": "l1_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which function is the mandatory entry point of every C program?",
+          "code_snippet": null,
+          "options": [
+            "main()",
+            "start()",
+            "program()",
+            "begin()"
+          ],
+          "correct_index": 0,
+          "explanation": "C always starts executing statements inside the main() function."
+        },
+        {
+          "id": "l1_q2",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this C code print?",
+          "code_snippet": "#include <stdio.h>\nint main() {\n    printf(\"Boot\\n\");\n    printf(\"Online\\n\");\n    return 0;\n}",
+          "options": [
+            "Boot\nOnline",
+            "Online\nBoot",
+            "BootOnline",
+            "Nothing"
+          ],
+          "correct_index": 0,
+          "explanation": "\\n moves to a new line after Boot, so Online appears on the second line."
+        },
+        {
+          "id": "l1_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Spot the C syntax error in this snippet:",
+          "code_snippet": "#include <stdio.h>\nint main() {\n    printf(\"Hello Synthetica\\n\")\n    return 0;\n}",
+          "options": [
+            "Missing semicolon ; after printf(...)",
+            "Missing float keyword",
+            "main cannot return 0",
+            "Word Hello is capitalized"
+          ],
+          "correct_index": 0,
+          "explanation": "In C, statements like printf(...) must end with a semicolon (;)."
+        },
+        {
+          "id": "l1_q4",
+          "type": "COMPLETE_CODE",
+          "prompt": "Include the standard input/output header to use printf:",
+          "code_snippet": "#include <_______>\nint main() {\n    printf(\"Ready\\n\");\n    return 0;\n}",
+          "options": [
+            "stdio.h",
+            "math.c",
+            "print.h",
+            "console.io"
+          ],
+          "correct_index": 0,
+          "explanation": "<stdio.h> declares printf and standard I/O functions in C."
+        }
+      ],
+      "mission": {
+        "title": "Restore the Meadow Beacon",
+        "briefing": "Write a C program using #include <stdio.h> and main() that prints SYSTEM BOOT on line 1 and SECTOR 1 CLEAR on line 2.",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    printf(\"SYSTEM BOOT\\n\");\n    // Print SECTOR 1 CLEAR below\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    printf(\"SYSTEM BOOT\\n\");\n    printf(\"SECTOR 1 CLEAR\\n\");\n    return 0;\n}",
+        "hint": "Add printf(\"SECTOR 1 CLEAR\\n\"); before return 0; and don't forget the semicolon!",
+        "explanation": "Sequential printf() calls output each line in the order written.",
+        "expected_outputs": [
+          "SYSTEM BOOT",
+          "SECTOR 1 CLEAR"
+        ],
+        "required_keywords": [
+          "printf",
+          "main"
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 2,
+      "world_id": 1,
+      "title": "Variables and Data Types",
+      "topic": "int, float, char & Format Specifiers",
+      "story_chapter_title": "Chapter 2: Memory Crystals",
+      "story_opening": "Near the edge of the meadow, the Memory Shrine is scrambled. Archivist Aura calls out: 'The Null-Blight erased our hero shield level, energy ratio, and rank letter! Declare typed C variables so the Shrine recognizes you.'",
+      "story_epilogue": "The Memory Shrine chimes! Typed crystals lock into their slots, opening the bridge to Operator Forge.",
+      "concept_explanation": "In C, every variable has a fixed data type: int for whole numbers (int hp = 100;), float for decimals (float boost = 1.5f;), and char for single characters (char rank = 'S';). Print them with printf format specifiers: %d (int), %.1f or %f (float), %c (char).",
+      "real_world_example": "Like specialized storage pods: a liquid pod holds decimals (float), an integer counter holds whole items (int), and a badge slot holds one letter (char).",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int shield = 100;\n    float ratio = 2.5;\n    char rank = 'A';\n    printf(\"Shield=%d\\n\", shield);\n    printf(\"Ratio=%.1f Rank=%c\\n\", ratio, rank);\n    return 0;\n}",
+      "xp_reward": 140,
+      "coin_reward": 70,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 5
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 1
+        },
+        "walls": [
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "npc_name": "Archivist Aura",
+        "npc_line": "In C, int uses %d, float uses %f, and char uses %c! Patch both memory bugs first."
+      },
+      "questions": [
+        {
+          "id": "l2_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which printf format specifier prints an int variable in C?",
+          "code_snippet": null,
+          "options": [
+            "%d",
+            "%c",
+            "%s",
+            "%p"
+          ],
+          "correct_index": 0,
+          "explanation": "%d formats signed decimal integers (int)."
+        },
+        {
+          "id": "l2_q2",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What is printed by this C snippet?",
+          "code_snippet": "int energy = 50;\nenergy = 80;\nprintf(\"%d\\n\", energy);",
+          "options": [
+            "80",
+            "50",
+            "130",
+            "%d"
+          ],
+          "correct_index": 0,
+          "explanation": "Reassigning energy overwrites 50 with 80, and %d prints 80."
+        },
+        {
+          "id": "l2_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Why does this char declaration fail in C?",
+          "code_snippet": "char grade = \"A\";",
+          "options": [
+            "char literals must use single quotes 'A', not double quotes",
+            "char cannot store letters",
+            "grade must be int",
+            "Missing printf"
+          ],
+          "correct_index": 0,
+          "explanation": "Single characters use single quotes ('A'), while double quotes (\"A\") create a string."
+        },
+        {
+          "id": "l2_q4",
+          "type": "COMPLETE_CODE",
+          "prompt": "Declare a decimal variable for shield multiplier:",
+          "code_snippet": "_____ mult = 1.5;",
+          "options": [
+            "float",
+            "int",
+            "char",
+            "void"
+          ],
+          "correct_index": 0,
+          "explanation": "Use float (or double) to store fractional decimal values."
+        }
+      ],
+      "mission": {
+        "title": "Calibrate the Memory Shrine",
+        "briefing": "Declare int power = 9000; and char rank = 'S'; in C. Print power on line 1 and rank on line 2 using printf.",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    int power = 9000;\n    // Declare char rank = 'S' and print both\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    int power = 9000;\n    char rank = 'S';\n    printf(\"%d\\n\", power);\n    printf(\"%c\\n\", rank);\n    return 0;\n}",
+        "hint": "Use char rank = 'S'; then printf(\"%d\\n\", power); and printf(\"%c\\n\", rank);",
+        "explanation": "int stores 9000 (%d) and char stores 'S' (%c).",
+        "expected_outputs": [
+          "9000",
+          "S"
+        ],
+        "required_keywords": [
+          "int",
+          "char",
+          "printf"
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 3,
+      "world_id": 2,
+      "title": "Operators",
+      "topic": "Arithmetic, Relational & Logical Operators",
+      "story_chapter_title": "Chapter 3: The Furnace Equations",
+      "story_opening": "Welcome to Operator Forge! Molten code streams power massive hammers. Forge-Master Knox shouts over the roar: 'The reactor ratio is off! Compute total energy cells and check if power meets the safety threshold!'",
+      "story_epilogue": "With bright sparks, the Forge Reactor locks into balance. The molten drawbridge lowers across the canyon!",
+      "concept_explanation": "C operators compute and compare values. Arithmetic (+, -, *, /, %) handles math (note: 5 / 2 is integer division = 2, and % gives remainder). Relational (>, <, >=, <=, ==, !=) and Logical (&&, ||, !) evaluate to 1 (true) or 0 (false).",
+      "real_world_example": "Calculating an RPG hit: damage = base * 2 + bonus, and checking if crit = (damage >= 100 && mana > 0).",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int cells = 4 * 5;\n    int bonus = cells + 5;\n    printf(\"%d\\n\", bonus);\n    printf(\"%d\\n\", bonus > 20);\n    return 0;\n}",
+      "xp_reward": 160,
+      "coin_reward": 80,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 2,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "npc_name": "Forge-Master Knox",
+        "npc_line": "Remember: in C, true comparisons evaluate to 1 and false evaluates to 0!"
+      },
+      "questions": [
+        {
+          "id": "l3_q1",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does printf(\"%d\", 17 % 5); output?",
+          "code_snippet": null,
+          "options": [
+            "2",
+            "3",
+            "5",
+            "12"
+          ],
+          "correct_index": 0,
+          "explanation": "The modulo operator % gives the remainder: 17 / 5 = 3 with remainder 2."
+        },
+        {
+          "id": "l3_q2",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "In C, what integer value does a true comparison like (10 > 3) evaluate to?",
+          "code_snippet": null,
+          "options": [
+            "1",
+            "10",
+            "-1",
+            "0"
+          ],
+          "correct_index": 0,
+          "explanation": "C represents boolean truth as 1 and falsehood as 0."
+        },
+        {
+          "id": "l3_q3",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this C code print?",
+          "code_snippet": "int a = 10, b = 4;\nprintf(\"%d\\n\", a > 5 && b < 3);",
+          "options": [
+            "0",
+            "1",
+            "10",
+            "Error"
+          ],
+          "correct_index": 0,
+          "explanation": "a > 5 is 1 (true), b < 3 is 0 (false). 1 && 0 evaluates to 0."
+        },
+        {
+          "id": "l3_q4",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Spot the operator bug:",
+          "code_snippet": "int hp = 10;\nprintf(\"%d\", hp =! 0);",
+          "options": [
+            "Not-equal is !=, not =!",
+            "hp must be float",
+            "%d should be %c",
+            "0 cannot be compared"
+          ],
+          "correct_index": 0,
+          "explanation": "Always write != for not-equal in C."
+        }
+      ],
+      "mission": {
+        "title": "Balance the Forge Reactor",
+        "briefing": "Given cores = 6 and perCore = 15, compute total = cores * perCore + 10. Print total on line 1, and print (total >= 100) on line 2 (which outputs 1).",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    int cores = 6;\n    int perCore = 15;\n    // Compute total, print total, and print (total >= 100)\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    int cores = 6;\n    int perCore = 15;\n    int total = cores * perCore + 10;\n    printf(\"%d\\n\", total);\n    printf(\"%d\\n\", total >= 100);\n    return 0;\n}",
+        "hint": "6 * 15 + 10 = 100. Print total with %d, then print (total >= 100) with %d.",
+        "explanation": "Multiplication takes precedence over addition, yielding 100, and 100 >= 100 evaluates to 1.",
+        "expected_outputs": [
+          "100",
+          "1"
+        ],
+        "required_keywords": [
+          "*",
+          "+",
+          ">="
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 4,
+      "world_id": 2,
+      "title": "Conditional Statements",
+      "topic": "if, else if & else Branching",
+      "story_chapter_title": "Chapter 4: Gate of Choices",
+      "story_opening": "A giant plasma gate guards the exit of Operator Forge. Its scanner inspects threat levels: 'Only travelers who branch cleanly through if, else if, and else in C may enter the Loop Labyrinth!'",
+      "story_epilogue": "The Plasma Gate parts smoothly. Ahead, colossal spinning gears tower over the misty Loop Labyrinth.",
+      "concept_explanation": "Conditionals let your C program choose between paths. If the expression inside if (...) is non-zero (true), that block runs; otherwise else if or else handles fallback cases.",
+      "real_world_example": "A security scanner: if clearance >= 90 grant full access; else if clearance >= 50 grant guest access; else deny.",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int score = 85;\n    if (score >= 90) {\n        printf(\"Rank S\\n\");\n    } else if (score >= 70) {\n        printf(\"Rank A\\n\");\n    } else {\n        printf(\"Try Again\\n\");\n    }\n    return 0;\n}",
+      "xp_reward": 180,
+      "coin_reward": 90,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 3
+          }
+        ],
+        "npc_name": "Gate Sentinel",
+        "npc_line": "Use == for equality checks inside if(...), never single =!"
+      },
+      "questions": [
+        {
+          "id": "l4_q1",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What is printed when temp = 35?",
+          "code_snippet": "int temp = 35;\nif (temp > 40) {\n    printf(\"Hot\\n\");\n} else {\n    printf(\"Safe\\n\");\n}",
+          "options": [
+            "Safe",
+            "Hot",
+            "Hot\nSafe",
+            "Nothing"
+          ],
+          "correct_index": 0,
+          "explanation": "35 > 40 is false (0), so the else block executes."
+        },
+        {
+          "id": "l4_q2",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Find the bug in this C conditional:",
+          "code_snippet": "int coins = 10;\nif (coins = 10) {\n    printf(\"Exact\\n\");\n}",
+          "options": [
+            "Used assignment = instead of comparison ==",
+            "coins cannot be 10",
+            "Curly braces are invalid",
+            "printf needs %d"
+          ],
+          "correct_index": 0,
+          "explanation": "Use == to compare values; single = assigns 10 to coins."
+        },
+        {
+          "id": "l4_q3",
+          "type": "COMPLETE_CODE",
+          "prompt": "Which keyword handles all remaining cases when earlier conditions are false?",
+          "code_snippet": null,
+          "options": [
+            "else",
+            "otherwise",
+            "default_if",
+            "then"
+          ],
+          "correct_index": 0,
+          "explanation": "else provides the fallback branch in C."
+        },
+        {
+          "id": "l4_q4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "How many blocks execute in a single if / else if / else chain?",
+          "code_snippet": null,
+          "options": [
+            "At most one matching block",
+            "All blocks",
+            "Always two",
+            "None"
+          ],
+          "correct_index": 0,
+          "explanation": "Once a condition is true, its block runs and the rest of the chain is skipped."
+        }
+      ],
+      "mission": {
+        "title": "Unlock the Plasma Gate",
+        "briefing": "Set int charge = 75;. Write an if / else if / else chain: if charge >= 80 print OVERDRIVE, else if charge >= 50 print GATE OPEN, else print LOW POWER.",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    int charge = 75;\n    // Write your if / else if / else logic\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    int charge = 75;\n    if (charge >= 80) {\n        printf(\"OVERDRIVE\\n\");\n    } else if (charge >= 50) {\n        printf(\"GATE OPEN\\n\");\n    } else {\n        printf(\"LOW POWER\\n\");\n    }\n    return 0;\n}",
+        "hint": "charge is 75, so else if (charge >= 50) matches and prints GATE OPEN.",
+        "explanation": "Tiered conditions cleanly route execution to the first matching branch.",
+        "expected_outputs": [
+          "GATE OPEN"
+        ],
+        "required_keywords": [
+          "if",
+          "else"
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 5,
+      "world_id": 3,
+      "title": "Loops",
+      "topic": "for, while & do-while Iteration",
+      "story_chapter_title": "Chapter 5: The Clockwork Turbines",
+      "story_opening": "Inside the Loop Labyrinth, five giant turbines sit frozen. Mechanic Vega waves from the catwalk: 'Don't crank them manually—write a C for-loop to sum turbines 1 through 5!'",
+      "story_epilogue": "All five turbines spin in unison, illuminating the central spire of the Loop Labyrinth!",
+      "concept_explanation": "C provides three loops: for (int i = 1; i <= 5; i++) for counted iteration, while (cond) for condition-driven loops, and do { ... } while (cond); when the body must run at least once.",
+      "real_world_example": "Scanning sensor channels 1 to 100 or counting down a launch timer from 10 to 1.",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 4; i++) {\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+      "xp_reward": 200,
+      "coin_reward": 100,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 3
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "npc_name": "Mechanic Vega",
+        "npc_line": "Always update your loop counter (i++) so you never trigger an infinite loop!"
+      },
+      "questions": [
+        {
+          "id": "l5_q1",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "How many times does this for loop print?",
+          "code_snippet": "for (int i = 0; i < 4; i++) {\n    printf(\"%d\\n\", i);\n}",
+          "options": [
+            "4 times (0, 1, 2, 3)",
+            "5 times (0..4)",
+            "3 times",
+            "Infinite"
+          ],
+          "correct_index": 0,
+          "explanation": "i starts at 0 and runs while i < 4: 0, 1, 2, 3."
+        },
+        {
+          "id": "l5_q2",
+          "type": "FIND_THE_ERROR",
+          "prompt": "What happens when this while loop runs?",
+          "code_snippet": "int n = 1;\nwhile (n < 5) {\n    printf(\"%d\\n\", n);\n}",
+          "options": [
+            "Infinite loop because n is never incremented",
+            "Prints 1 to 5",
+            "Syntax error on while",
+            "Prints nothing"
+          ],
+          "correct_index": 0,
+          "explanation": "Without n++ inside the loop, n < 5 remains true forever."
+        },
+        {
+          "id": "l5_q3",
+          "type": "COMPLETE_CODE",
+          "prompt": "Complete the accumulator to sum 1 + 2 + 3:",
+          "code_snippet": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = _______;\n}",
+          "options": [
+            "total + i",
+            "i + 1",
+            "total * 0",
+            "3"
+          ],
+          "correct_index": 0,
+          "explanation": "Adding i into total on each iteration produces 6."
+        },
+        {
+          "id": "l5_q4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which C loop always runs its body at least once before checking the condition?",
+          "code_snippet": null,
+          "options": [
+            "do { ... } while (cond);",
+            "for (...)",
+            "while (cond) { ... }",
+            "if (cond)"
+          ],
+          "correct_index": 0,
+          "explanation": "do-while evaluates its condition after executing the body."
+        }
+      ],
+      "mission": {
+        "title": "Spin Up the 5 Turbines",
+        "briefing": "Use a C for loop from i = 1 to i <= 5 to accumulate sum = 1+2+3+4+5 into total, then print total (15).",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    // Write for loop from 1 to 5\n    \n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+        "hint": "Use for (int i = 1; i <= 5; i++) { total += i; } and print total.",
+        "explanation": "The loop runs for i = 1, 2, 3, 4, 5, summing to 15.",
+        "expected_outputs": [
+          "15"
+        ],
+        "required_keywords": [
+          "for",
+          "total"
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 6,
+      "world_id": 3,
+      "title": "Arrays",
+      "topic": "1D Arrays, Indexing & Traversal",
+      "story_chapter_title": "Chapter 6: Vault of Crystals",
+      "story_opening": "At the end of the Loop Labyrinth sits a vault of contiguous crystal slots. Keeper Lyra points at a scrambled array: 'Sum all four shard energies in int crystals[4] to power the spire elevator!'",
+      "story_epilogue": "The crystal array resonates in unison, lifting Cyra-C toward the Data Spire!",
+      "concept_explanation": "A C array stores fixed-size elements of the same type in contiguous memory: int gems[3] = {5, 10, 15};. Indexing starts at 0 (gems[0] is 5, gems[2] is 15). Always stay within 0 to size - 1!",
+      "real_world_example": "Storing high scores of 5 players or daily temperatures for a week in one indexed list.",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int gems[3] = {5, 10, 15};\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", gems[i]);\n    }\n    return 0;\n}",
+      "xp_reward": 220,
+      "coin_reward": 110,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 2,
+          "y": 5
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 3
+          }
+        ],
+        "npc_name": "Keeper Lyra",
+        "npc_line": "C array indices start at 0! For an array of 4 elements, valid indices are 0, 1, 2, 3."
+      },
+      "questions": [
+        {
+          "id": "l6_q1",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does printf(\"%d\", nums[1]); output?",
+          "code_snippet": "int nums[3] = {12, 24, 36};",
+          "options": [
+            "24",
+            "12",
+            "36",
+            "1"
+          ],
+          "correct_index": 0,
+          "explanation": "Index 0 is 12, index 1 is 24, index 2 is 36."
+        },
+        {
+          "id": "l6_q2",
+          "type": "FIND_THE_ERROR",
+          "prompt": "What bug occurs when reading items[3]?",
+          "code_snippet": "int items[3] = {10, 20, 30};\nprintf(\"%d\", items[3]);",
+          "options": [
+            "Index 3 is out of bounds (valid indices are 0..2)",
+            "Arrays cannot hold ints",
+            "Curly braces should be parentheses",
+            "Missing char keyword"
+          ],
+          "correct_index": 0,
+          "explanation": "Accessing index 3 of a 3-element array reads past the end of the array."
+        },
+        {
+          "id": "l6_q3",
+          "type": "COMPLETE_CODE",
+          "prompt": "Initialize an integer array of 4 elements:",
+          "code_snippet": "int arr[4] = ___2, 4, 6, 8___;",
+          "options": [
+            "{ ... }",
+            "[ ... ]",
+            "( ... )",
+            "< ... >"
+          ],
+          "correct_index": 0,
+          "explanation": "C array initializers use curly braces {2, 4, 6, 8}."
+        },
+        {
+          "id": "l6_q4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What is the last valid index of int data[10];?",
+          "code_snippet": null,
+          "options": [
+            "9",
+            "10",
+            "11",
+            "0"
+          ],
+          "correct_index": 0,
+          "explanation": "10 elements span indices 0 through 9."
+        }
+      ],
+      "mission": {
+        "title": "Sum the Data Crystals",
+        "briefing": "Given int crystals[4] = {10, 25, 15, 30};, use a for loop to compute their sum and print sum (80) on line 1 and crystals[3] (30) on line 2.",
+        "starter_code": "#include <stdio.h>\n\nint main() {\n    int crystals[4] = {10, 25, 15, 30};\n    int sum = 0;\n    // Loop over crystals, print sum and crystals[3]\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint main() {\n    int crystals[4] = {10, 25, 15, 30};\n    int sum = 0;\n    for (int i = 0; i < 4; i++) {\n        sum += crystals[i];\n    }\n    printf(\"%d\\n\", sum);\n    printf(\"%d\\n\", crystals[3]);\n    return 0;\n}",
+        "hint": "Loop i from 0 to < 4, add crystals[i] to sum, then print sum and crystals[3].",
+        "explanation": "10 + 25 + 15 + 30 = 80, and index 3 holds 30.",
+        "expected_outputs": [
+          "80",
+          "30"
+        ],
+        "required_keywords": [
+          "for",
+          "crystals["
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 7,
+      "world_id": 4,
+      "title": "Functions",
+      "topic": "Modular C Functions, Parameters & return",
+      "story_chapter_title": "Chapter 7: The Blueprint Relay",
+      "story_opening": "Inside the Data Spire, the Harmonic Relay needs identical shields crafted for multiple portals. 'Stop repeating code inside main()!' flashes Bit-Spark. 'Write a reusable C function int shield(int base, int bonus)!'",
+      "story_epilogue": "Three golden shields lock into place simultaneously, unlocking the Spire's inner Memory Core!",
+      "concept_explanation": "A C function packages reusable logic with a return type, name, and typed parameters: int add(int a, int b) { return a + b; }. Functions without a return value use void.",
+      "real_world_example": "A shield generator blueprint: feed it base power and bonus power (arguments), and it returns the final shield strength.",
+      "lesson_code_example": "#include <stdio.h>\n\nint boost(int val) {\n    return val * 2 + 5;\n}\n\nint main() {\n    printf(\"%d\\n\", boost(10));\n    return 0;\n}",
+      "xp_reward": 240,
+      "coin_reward": 120,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "npc_name": "Relay Master",
+        "npc_line": "Define helper functions above main() so main() can call them cleanly!"
+      },
+      "questions": [
+        {
+          "id": "l7_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What return type should a C function use if it does not return any value?",
+          "code_snippet": null,
+          "options": [
+            "void",
+            "null",
+            "empty",
+            "none"
+          ],
+          "correct_index": 0,
+          "explanation": "void indicates a function returns no value."
+        },
+        {
+          "id": "l7_q2",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this C code output?",
+          "code_snippet": "int add(int x, int y) {\n    return x + y;\n}\nint main() {\n    printf(\"%d\\n\", add(4, 9));\n    return 0;\n}",
+          "options": [
+            "13",
+            "49",
+            "x + y",
+            "0"
+          ],
+          "correct_index": 0,
+          "explanation": "add(4, 9) substitutes x=4 and y=9 and returns 13."
+        },
+        {
+          "id": "l7_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "What is missing in this value-returning C function?",
+          "code_snippet": "int square(int x) {\n    int ans = x * x;\n}",
+          "options": [
+            "Missing return ans; statement",
+            "int cannot multiply",
+            "x needs quotes",
+            "Missing main inside square"
+          ],
+          "correct_index": 0,
+          "explanation": "A function declared with int must return an integer value."
+        },
+        {
+          "id": "l7_q4",
+          "type": "COMPLETE_CODE",
+          "prompt": "Specify the parameter type for n:",
+          "code_snippet": "int doubleIt(____ n) {\n    return n * 2;\n}",
+          "options": [
+            "int",
+            "let",
+            "var",
+            "def"
+          ],
+          "correct_index": 0,
+          "explanation": "Every parameter in C must declare its data type, such as int n."
+        }
+      ],
+      "mission": {
+        "title": "Craft the Shield Blueprint",
+        "briefing": "Define int shield(int base, int bonus) returning base * 2 + bonus. Inside main(), print shield(10, 5) and shield(20, 10).",
+        "starter_code": "#include <stdio.h>\n\nint shield(int base, int bonus) {\n    // Return base * 2 + bonus\n}\n\nint main() {\n    printf(\"%d\\n\", shield(10, 5));\n    printf(\"%d\\n\", shield(20, 10));\n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint shield(int base, int bonus) {\n    return base * 2 + bonus;\n}\n\nint main() {\n    printf(\"%d\\n\", shield(10, 5));\n    printf(\"%d\\n\", shield(20, 10));\n    return 0;\n}",
+        "hint": "Inside shield, add: return base * 2 + bonus;",
+        "explanation": "shield(10, 5) returns 25 and shield(20, 10) returns 50.",
+        "expected_outputs": [
+          "25",
+          "50"
+        ],
+        "required_keywords": [
+          "int shield",
+          "return"
+        ],
+        "time_limit_seconds": 120
+      }
+    },
+    {
+      "level_number": 8,
+      "world_id": 4,
+      "title": "Pointers",
+      "topic": "Addresses (&), Dereference (*) & Pass-by-Pointer",
+      "story_chapter_title": "Chapter 8: Direct Memory Link",
+      "story_opening": "The Spire's upper vault is sealed behind a Memory Lock. 'Copying values won't work here!' warns Aura. 'You must grab the variable's actual memory address with & and update it directly through a C pointer *p!'",
+      "story_epilogue": "The Memory Lock clicks open as your pointer rewrites the energy cell directly in RAM—revealing the skybridge to Core Citadel!",
+      "concept_explanation": "A pointer stores the memory address of another variable. Use &x to get the address of x, int *p = &x; to store it in a pointer, and *p to read or modify the value stored at that address (dereferencing).",
+      "real_world_example": "Instead of photocopying a treasure map (pass by value), a pointer gives you the exact GPS coordinates (&) to update the vault directly (*p).",
+      "lesson_code_example": "#include <stdio.h>\n\nint main() {\n    int energy = 40;\n    int *ptr = &energy;\n    *ptr = 95;\n    printf(\"%d\\n\", energy);\n    return 0;\n}",
+      "xp_reward": 260,
+      "coin_reward": 130,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 2,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "npc_name": "Memory Sage",
+        "npc_line": "& gets the address of a variable; * accesses the value at that address!"
+      },
+      "questions": [
+        {
+          "id": "l8_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which operator retrieves the memory address of variable x in C?",
+          "code_snippet": null,
+          "options": [
+            "&x",
+            "*x",
+            "#x",
+            "@x"
+          ],
+          "correct_index": 0,
+          "explanation": "The address-of operator & returns the memory address of a variable."
+        },
+        {
+          "id": "l8_q2",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this pointer code print?",
+          "code_snippet": "int hp = 50;\nint *p = &hp;\n*p = *p + 25;\nprintf(\"%d\\n\", hp);",
+          "options": [
+            "75",
+            "50",
+            "25",
+            "Address of hp"
+          ],
+          "correct_index": 0,
+          "explanation": "Dereferencing *p modifies hp directly in memory, raising it from 50 to 75."
+        },
+        {
+          "id": "l8_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Why does this pointer assignment fail?",
+          "code_snippet": "int val = 10;\nint *p = val;",
+          "options": [
+            "p expects an address (&val), not an integer value",
+            "val must be char",
+            "Pointers use ^ instead of *",
+            "Missing void"
+          ],
+          "correct_index": 0,
+          "explanation": "Initialize an int* pointer with &val, not val."
+        },
+        {
+          "id": "l8_q4",
+          "type": "COMPLETE_CODE",
+          "prompt": "Write a function parameter that accepts a pointer to int:",
+          "code_snippet": "void boost(int ___p) {\n    *p += 10;\n}",
+          "options": [
+            "*",
+            "&",
+            "%",
+            "$"
+          ],
+          "correct_index": 0,
+          "explanation": "int *p declares p as a pointer to an integer."
+        }
+      ],
+      "mission": {
+        "title": "Override Memory with Pointers",
+        "briefing": "Write void upgrade(int *ptr) that adds 50 to *ptr. In main(), set int shield = 100;, call upgrade(&shield);, and print shield (150).",
+        "starter_code": "#include <stdio.h>\n\nvoid upgrade(int *ptr) {\n    // Dereference ptr and add 50\n}\n\nint main() {\n    int shield = 100;\n    // Call upgrade(&shield) and print shield\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nvoid upgrade(int *ptr) {\n    *ptr = *ptr + 50;\n}\n\nint main() {\n    int shield = 100;\n    upgrade(&shield);\n    printf(\"%d\\n\", shield);\n    return 0;\n}",
+        "hint": "Inside upgrade use *ptr += 50; and in main call upgrade(&shield); then printf(\"%d\\n\", shield);",
+        "explanation": "Passing &shield lets upgrade modify shield directly via *ptr.",
+        "expected_outputs": [
+          "150"
+        ],
+        "required_keywords": [
+          "*ptr",
+          "&shield"
+        ],
+        "time_limit_seconds": 150
+      }
+    },
+    {
+      "level_number": 9,
+      "world_id": 5,
+      "title": "Structures",
+      "topic": "struct Definitions, Members & Pointers",
+      "story_chapter_title": "Chapter 9: Guardians of the Core",
+      "story_opening": "Inside Core Citadel, phantom sentinels approach. 'To organize our defenders,' Bit-Spark flashes, 'we need a C struct Guardian bundling each unit's id, power, and active state into one clean record!'",
+      "story_epilogue": "Your Guardian structs deploy in formation! Only the Core Chamber itself remains ahead.",
+      "concept_explanation": "A C struct groups related variables of different types under one name: struct Guardian { int id; int power; };. Access members with a dot (g.power) or with an arrow (gp->power) when using a struct pointer.",
+      "real_world_example": "A student ID card or RPG hero sheet: one record holding name, level, HP, and XP together.",
+      "lesson_code_example": "#include <stdio.h>\n\nstruct Drone {\n    int id;\n    int power;\n};\n\nint main() {\n    struct Drone d = {1, 200};\n    printf(\"%d:%d\\n\", d.id, d.power);\n    return 0;\n}",
+      "xp_reward": 280,
+      "coin_reward": 150,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 1,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 1
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ],
+        "npc_name": "Commander Core",
+        "npc_line": "Don't forget the semicolon after the closing brace of a C struct definition!"
+      },
+      "questions": [
+        {
+          "id": "l9_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What does a C struct allow you to do?",
+          "code_snippet": null,
+          "options": [
+            "Group variables of different types into one custom record",
+            "Repeat loops faster",
+            "Replace main()",
+            "Allocate infinite memory automatically"
+          ],
+          "correct_index": 0,
+          "explanation": "struct bundles related fields (e.g., int, float, char[]) into a single composite type."
+        },
+        {
+          "id": "l9_q2",
+          "type": "COMPLETE_CODE",
+          "prompt": "Access the power field of struct variable g:",
+          "code_snippet": "struct Hero g = {1, 250};\nprintf(\"%d\", g___power);",
+          "options": [
+            ".",
+            "->",
+            "&",
+            "*"
+          ],
+          "correct_index": 0,
+          "explanation": "Use the dot operator (.) on a struct value, and -> on a struct pointer."
+        },
+        {
+          "id": "l9_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "What syntax mistake is at the end of this struct?",
+          "code_snippet": "struct Bot {\n    int hp;\n}\nint main() { return 0; }",
+          "options": [
+            "Missing semicolon ; after the closing brace }",
+            "int hp cannot be in struct",
+            "struct must be inside main",
+            "Missing brackets []"
+          ],
+          "correct_index": 0,
+          "explanation": "Every C struct definition must end with };."
+        },
+        {
+          "id": "l9_q4",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this C code print?",
+          "code_snippet": "struct Orb {\n    int v;\n};\nint main() {\n    struct Orb o;\n    o.v = 10;\n    printf(\"%d\\n\", o.v + 5);\n    return 0;\n}",
+          "options": [
+            "15",
+            "10",
+            "5",
+            "0"
+          ],
+          "correct_index": 0,
+          "explanation": "o.v is 10, so o.v + 5 evaluates to 15."
+        }
+      ],
+      "mission": {
+        "title": "Build the Guardian Struct",
+        "briefing": "Create struct Guardian { int id; int power; };. In main(), create struct Guardian g = {7, 250};, boost g.power by 50, and print g.id and g.power formatted as \"7:300\".",
+        "starter_code": "#include <stdio.h>\n\nstruct Guardian {\n    int id;\n    int power;\n};\n\nint main() {\n    struct Guardian g = {7, 250};\n    // Add 50 to g.power and print \"%d:%d\\n\"\n    \n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nstruct Guardian {\n    int id;\n    int power;\n};\n\nint main() {\n    struct Guardian g = {7, 250};\n    g.power += 50;\n    printf(\"%d:%d\\n\", g.id, g.power);\n    return 0;\n}",
+        "hint": "Set g.power += 50; then printf(\"%d:%d\\n\", g.id, g.power);",
+        "explanation": "Struct fields are read and updated directly with the dot operator (g.power).",
+        "expected_outputs": [
+          "7:300"
+        ],
+        "required_keywords": [
+          "struct",
+          "g.power"
+        ],
+        "time_limit_seconds": 150
+      }
+    },
+    {
+      "level_number": 10,
+      "world_id": 5,
+      "title": "Core Citadel Capstone",
+      "topic": "Uniting Arrays, Functions, Pointers & Conditionals in C",
+      "story_chapter_title": "Chapter 10: Heart of Synthetica",
+      "story_opening": "The final chamber! The Null-Blight Core pulses with corrupted packets: {12, -5, 18, -2, 20}. Bit-Spark locks onto the console: 'Cyra, combine C arrays, loops, conditionals, and functions! Write cleanPower(packets, 5) to sum ONLY positive packets (> 0) and restore Synthetica forever!'",
+      "story_epilogue": "A blinding wave of cyan aurora sweeps from Core Citadel across all five worlds! Every corrupted node dissolves, and Synthetica hails Cyra-C as Master C Architect!",
+      "concept_explanation": "Real C problem solving unites your entire toolkit: pass an array and its size to a function, loop through elements, filter with if (arr[i] > 0), and return the final accumulated total.",
+      "real_world_example": "Filtering valid positive sensor readings from embedded hardware telemetry buffers in real-time C firmware.",
+      "lesson_code_example": "#include <stdio.h>\n\nint sumPositive(int nums[], int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        if (nums[i] > 0) total += nums[i];\n    }\n    return total;\n}",
+      "xp_reward": 400,
+      "coin_reward": 250,
+      "grid": {
+        "width": 6,
+        "height": 6,
+        "start_pos": {
+          "x": 0,
+          "y": 5
+        },
+        "npc_pos": {
+          "x": 2,
+          "y": 4
+        },
+        "terminal_pos": {
+          "x": 5,
+          "y": 0
+        },
+        "walls": [
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ],
+        "corrupted_nodes": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "coin_nodes": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ],
+        "npc_name": "Core Spirit",
+        "npc_line": "Unite functions, loops, arrays, and if-statements to purge the Null-Blight!"
+      },
+      "questions": [
+        {
+          "id": "l10_q1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Why do C functions that accept an array usually also take an int size parameter?",
+          "code_snippet": null,
+          "options": [
+            "Because C arrays do not carry a built-in .length property when passed to functions",
+            "Because C forbids loops otherwise",
+            "To change the array type to float",
+            "To delete negative numbers"
+          ],
+          "correct_index": 0,
+          "explanation": "When passed to a function, a C array decays to a pointer, so passing its length n prevents out-of-bounds reads."
+        },
+        {
+          "id": "l10_q2",
+          "type": "OUTPUT_PREDICTION",
+          "prompt": "What does this C algorithm print?",
+          "code_snippet": "int vals[3] = {3, -1, 7};\nint s = 0;\nfor (int i = 0; i < 3; i++) {\n    if (vals[i] > 0) s += vals[i];\n}\nprintf(\"%d\\n\", s);",
+          "options": [
+            "10",
+            "9",
+            "3",
+            "0"
+          ],
+          "correct_index": 0,
+          "explanation": "Only 3 and 7 are > 0, so 3 + 7 = 10."
+        },
+        {
+          "id": "l10_q3",
+          "type": "FIND_THE_ERROR",
+          "prompt": "Why does this counter always return 0?",
+          "code_snippet": "int countEven(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        int count = 0;\n        if (arr[i] % 2 == 0) count++;\n    }\n    return count;\n}",
+          "options": [
+            "count is declared and reset inside the loop (and out of scope on return)",
+            "Modulo % is invalid in C",
+            "Even numbers cannot be counted",
+            "for cannot index arr"
+          ],
+          "correct_index": 0,
+          "explanation": "Declare int count = 0; before the loop so it accumulates across iterations and stays in scope."
+        },
+        {
+          "id": "l10_q4",
+          "type": "COMPLETE_CODE",
+          "prompt": "Complete the final restoration check:",
+          "code_snippet": "if (res >= 50) {\n    printf(\"SYNTHETICA RESTORED\\n\");\n}",
+          "options": [
+            "Prints when res is 50 or more",
+            "Always skips",
+            "Loops 50 times",
+            "Resets res to 0"
+          ],
+          "correct_index": 0,
+          "explanation": "res >= 50 triggers the restoration banner once the threshold is met."
+        }
+      ],
+      "mission": {
+        "title": "Final Core Restoration",
+        "briefing": "Given int packets[5] = {12, -5, 18, -2, 20};, write int cleanPower(int arr[], int n) returning the sum of values > 0. Print res (50) and then \"SYNTHETICA RESTORED\" if res >= 50.",
+        "starter_code": "#include <stdio.h>\n\nint cleanPower(int arr[], int n) {\n    int total = 0;\n    // Loop and add positive values\n    return total;\n}\n\nint main() {\n    int packets[5] = {12, -5, 18, -2, 20};\n    int res = cleanPower(packets, 5);\n    printf(\"%d\\n\", res);\n    if (res >= 50) {\n        printf(\"SYNTHETICA RESTORED\\n\");\n    }\n    return 0;\n}",
+        "solution_code": "#include <stdio.h>\n\nint cleanPower(int arr[], int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        if (arr[i] > 0) {\n            total += arr[i];\n        }\n    }\n    return total;\n}\n\nint main() {\n    int packets[5] = {12, -5, 18, -2, 20};\n    int res = cleanPower(packets, 5);\n    printf(\"%d\\n\", res);\n    if (res >= 50) {\n        printf(\"SYNTHETICA RESTORED\\n\");\n    }\n    return 0;\n}",
+        "hint": "Inside cleanPower, add: for (int i = 0; i < n; i++) { if (arr[i] > 0) { total += arr[i]; } }",
+        "explanation": "12 + 18 + 20 = 50 (skipping -5 and -2), triggering SYNTHETICA RESTORED!",
+        "expected_outputs": [
+          "50",
+          "SYNTHETICA RESTORED"
+        ],
+        "required_keywords": [
+          "for",
+          "if",
+          "return"
+        ],
+        "time_limit_seconds": 180
+      }
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_boot",
+      "title": "First Boot",
+      "description": "Complete Level 1 and compile your first C beacon.",
+      "target": 1,
+      "bonus_coins": 50,
+      "badge_icon": "ROCKET"
+    },
+    {
+      "id": "bug_hunter",
+      "title": "Bug Squasher",
+      "description": "Clear 6 corrupted bug nodes across adventure grids.",
+      "target": 6,
+      "bonus_coins": 80,
+      "badge_icon": "BUG"
+    },
+    {
+      "id": "forge_master",
+      "title": "Logic Smith",
+      "description": "Master C Operators and Conditionals (Levels 1-4).",
+      "target": 4,
+      "bonus_coins": 120,
+      "badge_icon": "BOLT"
+    },
+    {
+      "id": "loop_tamer",
+      "title": "Loop & Array Tamer",
+      "description": "Conquer C Loops and Arrays (Levels 1-6).",
+      "target": 6,
+      "bonus_coins": 150,
+      "badge_icon": "LOOP"
+    },
+    {
+      "id": "pointer_adept",
+      "title": "Pointer Adept",
+      "description": "Master C Functions and Pointers (Levels 1-8).",
+      "target": 8,
+      "bonus_coins": 200,
+      "badge_icon": "DATA"
+    },
+    {
+      "id": "realm_restorer",
+      "title": "Savior of Synthetica",
+      "description": "Complete all 10 C levels including Structures & Capstone.",
+      "target": 10,
+      "bonus_coins": 500,
+      "badge_icon": "CROWN"
+    },
+    {
+      "id": "xp_collector",
+      "title": "Arcane Scholar",
+      "description": "Earn 1,000 total XP across missions and challenges.",
+      "target": 1000,
+      "bonus_coins": 150,
+      "badge_icon": "STAR"
+    }
+  ],
+  "shop_items": [
+    {
+      "id": "skin_cyber_cyan",
+      "name": "Cyra-C Classic Cyan",
+      "description": "Standard Digital Ranger visor and neon cyan rune cloak.",
+      "cost_coins": 0,
+      "primary_hex": "#00E5FF",
+      "glow_hex": "#7C4DFF"
+    },
+    {
+      "id": "skin_emerald_matrix",
+      "name": "Emerald Pulse",
+      "description": "Overclocked meadow armor with emerald bit-trails.",
+      "cost_coins": 120,
+      "primary_hex": "#00FFA3",
+      "glow_hex": "#00B8D4"
+    },
+    {
+      "id": "skin_solar_flare",
+      "name": "Solar Forge Gold",
+      "description": "Tempered amber visor forged in the Operator Forge.",
+      "cost_coins": 220,
+      "primary_hex": "#FFB300",
+      "glow_hex": "#FF5722"
+    },
+    {
+      "id": "skin_arcane_violet",
+      "name": "Violet Sovereign",
+      "description": "High-ranking Spire cloak infused with arcane plasma.",
+      "cost_coins": 320,
+      "primary_hex": "#E040FB",
+      "glow_hex": "#7C4DFF"
+    },
+    {
+      "id": "skin_core_crimson",
+      "name": "Citadel Phoenix",
+      "description": "Legendary Core Citadel armor unlocked for C champions.",
+      "cost_coins": 450,
+      "primary_hex": "#FF3D71",
+      "glow_hex": "#FFD600"
+    }
+  ],
+  "sample_exercises": [
+    {
+      "id": "sample_hello",
+      "title": "Beacon Greeting (C Basics)",
+      "level_ref": 1,
+      "description": "Print your hero callsign and a mission ready message in C.",
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    printf(\"Cyra-C Online\\n\");\n    printf(\"Ready to Code in C!\\n\");\n    return 0;\n}",
+      "expected_outputs": [
+        "Cyra-C Online",
+        "Ready to Code in C!"
+      ],
+      "hint": "Run as-is or customize the printf messages!"
+    },
+    {
+      "id": "sample_squares",
+      "title": "Forge Loop Counter (Loops)",
+      "level_ref": 5,
+      "description": "Loop i from 1 to 4 and print i * i on each line.",
+      "starter_code": "#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 4; i++) {\n        printf(\"%d\\n\", i * i);\n    }\n    return 0;\n}",
+      "expected_outputs": [
+        "1",
+        "4",
+        "9",
+        "16"
+      ],
+      "hint": "1*1=1, 2*2=4, 3*3=9, 4*4=16."
+    },
+    {
+      "id": "sample_pointer_swap",
+      "title": "Pointer Swap (Pointers)",
+      "level_ref": 8,
+      "description": "Swap two integers a=10 and b=25 using a C pointer function.",
+      "starter_code": "#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int tmp = *x;\n    *x = *y;\n    *y = tmp;\n}\n\nint main() {\n    int a = 10, b = 25;\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+      "expected_outputs": [
+        "25 10"
+      ],
+      "hint": "swap(&a, &b) exchanges the values at the two memory addresses."
+    },
+    {
+      "id": "sample_struct",
+      "title": "Ranger Struct Record (Structures)",
+      "level_ref": 9,
+      "description": "Create a Ranger struct with level=9 and xp=450 and print both.",
+      "starter_code": "#include <stdio.h>\n\nstruct Ranger {\n    int level;\n    int xp;\n};\n\nint main() {\n    struct Ranger r = {9, 450};\n    printf(\"Lv%d XP=%d\\n\", r.level, r.xp);\n    return 0;\n}",
+      "expected_outputs": [
+        "Lv9 XP=450"
+      ],
+      "hint": "Use r.level and r.xp with printf."
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "title": "Program Skeleton",
+      "code": "#include <stdio.h>\nint main() {\n    printf(\"Hello C!\\n\");\n    return 0;\n}"
+    },
+    {
+      "title": "Variables & Types",
+      "code": "int hp = 100;\nfloat ratio = 1.5;\nchar rank = 'S';"
+    },
+    {
+      "title": "printf Specifiers",
+      "code": "printf(\"%d %.1f %c\\n\", hp, ratio, rank);"
+    },
+    {
+      "title": "Operators",
+      "code": "+  -  *  /  %  ==  !=  >  <  >=  <=  &&  ||  !"
+    },
+    {
+      "title": "Conditionals",
+      "code": "if (hp > 50) { printf(\"OK\"); } else { printf(\"Low\"); }"
+    },
+    {
+      "title": "Loops",
+      "code": "for (int i = 0; i < 5; i++) { printf(\"%d\\n\", i); }"
+    },
+    {
+      "title": "Arrays",
+      "code": "int arr[3] = {10, 20, 30};\nprintf(\"%d\", arr[0]);"
+    },
+    {
+      "title": "Functions",
+      "code": "int add(int a, int b) { return a + b; }"
+    },
+    {
+      "title": "Pointers",
+      "code": "int x = 10;\nint *p = &x;\n*p = 25; // x is now 25"
+    },
+    {
+      "title": "Structures",
+      "code": "struct Hero { int id; int hp; };\nstruct Hero h = {1, 100};"
+    }
+  ]
+}
