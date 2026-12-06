@@ -1,4 +1,4 @@
-// CodeQuest Odyssey — Responsive Web Application (Character Design Option C + Shared Backend)
+﻿// CodeQuest Odyssey — Responsive Web Application (Character Design Option C + Shared Backend)
 
 const API_BASE = window.location.origin;
 
@@ -169,8 +169,25 @@ function renderCharacterC(size = 112, mood = "idle", skinId = state.user?.active
 // ---------------- Data Loading & Navigation ----------------
 
 async function loadInitialData() {
-  state.curriculum = await apiFetch("/api/curriculum");
-  if (state.token) {
+  const isGitHubPages = window.location.hostname.endsWith("github.io");
+
+  if (isGitHubPages) {
+    const response = await fetch("./curriculum.json");
+    if (!response.ok) {
+      throw new Error("Could not load curriculum.json");
+    }
+    state.curriculum = await response.json();
+  } else {
+    try {
+      state.curriculum = await apiFetch("/api/curriculum");
+    } catch (err) {
+      const response = await fetch("./curriculum.json");
+      if (!response.ok) throw err;
+      state.curriculum = await response.json();
+    }
+  }
+
+  if (state.token && !isGitHubPages) {
     try {
       const prog = await apiFetch("/api/progress");
       applyProgressPayload(prog);
