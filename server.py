@@ -1,4 +1,4 @@
-"""CodeQuest Odyssey Unified Backend Server (Python 3 stdlib + SQLite3).
+﻿"""CodeQuest Odyssey Unified Backend Server (Python 3 stdlib + SQLite3).
 
 Serves:
 - Shared REST API (/api/*) for both Android Mobile App and Web App
@@ -26,8 +26,7 @@ import db
 from c_sandbox import execute_c_code
 from curriculum_c import LEVELS, SAMPLE_EXERCISES
 
-WEB_DIR = Path(__file__).resolve().parent.parent / "web"
-
+WEB_DIR = Path(__file__).resolve().parent
 
 def validate_c_against_spec(code: str, expected_outputs, required_keywords) -> Dict[str, Any]:
     res = execute_c_code(code)
