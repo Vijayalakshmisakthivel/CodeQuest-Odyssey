@@ -359,6 +359,10 @@ function renderAuthView() {
                 <input class="input" type="password" name="password" minlength="4" placeholder="At least 4 characters" required />
               </div>
               <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input class="input" type="password" name="confirm_password" minlength="4" placeholder="Re-enter your password" required />
+              </div>
+              <div class="form-group">
                 <label class="form-label">Visor Accent</label>
                 <select name="avatar_style">
                   <option value="VISOR_CYAN">Cyber Cyan Visor</option>
@@ -388,6 +392,7 @@ function renderAuthView() {
     </div>
   `;
 }
+
 
 // ---------------- App Shell & Pages ----------------
 
@@ -1375,32 +1380,38 @@ function bindEvents() {
 
   const regForm = document.getElementById("register-form");
   if (regForm) {
-    regForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(regForm);
-      try {
-        const res = await apiFetch("/api/auth/register", {
-          method: "POST",
-          body: JSON.stringify({
-            username: fd.get("username"),
-            email: fd.get("email"),
-            password: fd.get("password"),
-            avatar_style: fd.get("avatar_style"),
-          }),
-        });
-        state.token = res.token;
-        state.user = res.user;
-        localStorage.setItem("cq_token", res.token);
-        await refreshDynamicData();
-        launchConfetti();
-        showToast("Ranger account created!", "success");
-        navigate("story");
-      } catch (err) {
-        showToast(err.message, "error");
-      }
-    };
-  }
+  regForm.onsubmit = async (e) => {
+    e.preventDefault();
 
+    const fd = new FormData(regForm);
+    const password = fd.get("password");
+    const confirmPassword = fd.get("confirm_password");
+
+    if (password !== confirmPassword) {
+      showToast("Passwords do not match!", "error");
+      return;
+    }
+
+    try {
+      const res = await apiFetch("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          username: fd.get("username"),
+          email: fd.get("email"),
+          password: password,
+          avatar_style: fd.get("avatar_style"),
+        }),
+      });
+
+      state.authMode = "login";
+      render();
+      showToast("Account created! Please login.", "success");
+
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+}
   const forgotForm = document.getElementById("forgot-form");
   if (forgotForm) {
     forgotForm.onsubmit = async (e) => {
