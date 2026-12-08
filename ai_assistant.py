@@ -1,4 +1,4 @@
-"""AI-Powered Learning Assistance (Server-Side Only, Never Exposes API Keys).
+﻿"""AI-Powered Learning Assistance (Server-Side Only, Never Exposes API Keys).
 
 Supports:
 1. Explaining C programming concepts
@@ -98,34 +98,49 @@ def give_hint(level_number: int, code: str = "", error_message: str = "") -> Dic
     mission = lvl["mission"]
 
     prompt = (
-        f"You are Bit-Spark, a C coding mentor. Give ONE helpful hint (without spoiling the full solution).\n"
+        f"You are Bit-Spark, a friendly C programming tutor.\n"
         f"Mission: {mission['title']} — {mission['briefing']}\n"
-        f"Expected output: {mission['expected_outputs']}\n"
         f"Student's C code:\n{code}\n"
-        f"Last error (if any): {error_message or 'None'}"
+        f"Error: {error_message or 'No error reported'}\n"
+        "Analyze the student's actual code. "
+        "Give a relevant hint based on missing requirements. "
+        "If the code looks correct, congratulate the student. "
+        "Never repeat an instruction that the student has already completed."
     )
+
     llm_reply = _call_gemini(prompt)
     if llm_reply:
         return {"source": "gemini", "hint": llm_reply}
 
-    hints: List[str] = []
-    if "#include" not in code:
-        hints.append("Start your C file with `#include <stdio.h>` so `printf` is available.")
-    if "main" not in code:
-        hints.append("Every C program runs starting from `int main() { ... return 0; }`.")
-    for kw in mission.get("required_keywords", []):
-        if kw not in code:
-            hints.append(f"This mission expects you to use `{kw}` in your C code.")
+    hints = []
+
     if error_message:
-        hints.append(f"Fix this issue first: {error_message}")
+        hints.append(f"Fix this error first: {error_message}")
+
+    if "#include" not in code:
+        hints.append("Add #include <stdio.h> at the beginning.")
+
+    if "main" not in code:
+        hints.append("Add int main() to your program.")
+
+    missing = [
+        kw for kw in mission.get("required_keywords", [])
+        if kw not in code
+    ]
+
+    for kw in missing:
+        hints.append(f"Your mission requires: {kw}")
+
     if not hints:
-        hints.append(mission["hint"])
-    else:
-        hints.append(f"Mission clue: {mission['hint']}")
+        return {
+            "source": "bit-spark-tutor",
+            "hint": "Great work! Your required code elements are present. Compile and run your program to verify the output."
+        }
 
-    return {"source": "bit-spark-tutor", "hint": " ".join(hints)}
-
-
+    return {
+        "source": "bit-spark-tutor",
+        "hint": " ".join(hints)
+    }
 def explain_error(code: str = "", error_message: str = "", error_line: Optional[int] = None) -> Dict[str, Any]:
     prompt = (
         f"Explain this C programming error in simple, friendly language for a beginner and show how to fix it.\n"
