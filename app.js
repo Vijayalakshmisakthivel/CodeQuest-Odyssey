@@ -1,6 +1,6 @@
 ﻿// CodeQuest Odyssey — Responsive Web Application (Character Design Option C + Shared Backend)
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://codequest-odyssey.onrender.com";
 const state = {
   token: localStorage.getItem("cq_token") || "",
   user: null,
