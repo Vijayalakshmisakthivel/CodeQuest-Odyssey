@@ -77,6 +77,7 @@ def init_db():
                 music_enabled INTEGER NOT NULL DEFAULT 1,
                 sfx_enabled INTEGER NOT NULL DEFAULT 1,
                 is_guest INTEGER NOT NULL DEFAULT 0,
+                role TEXT NOT NULL DEFAULT 'user',
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
@@ -101,6 +102,7 @@ def init_db():
                 user_id INTEGER NOT NULL,
                 level_number INTEGER NOT NULL,
                 unlocked INTEGER NOT NULL DEFAULT 0,
+
                 completed INTEGER NOT NULL DEFAULT 0,
                 stars INTEGER NOT NULL DEFAULT 0,
                 best_score INTEGER NOT NULL DEFAULT 0,
@@ -178,6 +180,13 @@ def init_db():
             );
             """
         )
+        columns = {
+        
+    row["name"]
+            for row in conn.execute("PRAGMA table_info(users)").fetchall()
+        }
+        if "role" not in columns:
+            conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
         # Seed / refresh C programming lessons table
         for lvl in LEVELS:
             conn.execute(
@@ -246,6 +255,7 @@ def _serialize_user(row: sqlite3.Row) -> Dict[str, Any]:
     return {
         "id": row["id"],
         "username": row["username"],
+         "role": row["role"],
         "email": row["email"],
         "avatar_style": row["avatar_style"],
         "active_skin_id": row["active_skin_id"],
@@ -801,7 +811,33 @@ def list_support_tickets(user_id: int) -> List[Dict[str, Any]]:
             (user_id,),
         ).fetchall()
     return [dict(r) for r in rows]
+def get_admin_analytics() -> Dict[str, Any]:
+    with get_conn() as conn:
+        total_users = conn.execute(
+            "SELECT COUNT(*) FROM users WHERE is_guest = 0"
+        ).fetchone()[0]
 
+        active_today = conn.execute(
+            "SELECT COUNT(*) FROM users WHERE is_guest = 0 AND last_active_day = ?",
+            (today_key(),)
+        ).fetchone()[0]
+
+        completed_levels = conn.execute(
+            "SELECT COUNT(*) FROM user_progress WHERE completed = 1"
+        ).fetchone()[0]
+
+        tickets = conn.execute(
+            "SELECT status, COUNT(*) AS count FROM support_tickets GROUP BY status"
+        ).fetchall()
+
+    return {
+        "total_users": total_users,
+        "active_today": active_today,
+        "completed_levels": completed_levels,
+        "feedback_by_status": {
+            row["status"]: row["count"] for row in tickets
+        }
+    }
 
 def get_curriculum_payload() -> Dict[str, Any]:
     return {

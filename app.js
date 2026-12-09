@@ -1,6 +1,6 @@
 ﻿// CodeQuest Odyssey — Responsive Web Application (Character Design Option C + Shared Backend)
 
-const API_BASE = "https://codequest-odyssey.onrender.com";
+const API_BASE = "http://localhost:8000";
 const state = {
   token: localStorage.getItem("cq_token") || "",
   user: null,
@@ -14,6 +14,8 @@ const state = {
   leaderboard: [],
   recommendations: null,
   supportTickets: [],
+  bitsparkMessages: [],
+  bitsparkLoading: false,
 
   // UI navigation & view state
   route: "dashboard", // dashboard | worlds | levels | lesson | game | quiz | challenge | lab | daily | rewards | achievements | leaderboard | progress | history | profile | settings | help | story
@@ -453,6 +455,17 @@ function renderShell(innerHtml) {
 
         <main class="content-wrap">
           ${innerHtml}
+          <div class="card" id="bitspark-chat" style="margin-top:20px;">
+  <h3>⚡ Bit-Spark AI Chat</h3>
+  <div id="bitspark-messages" style="min-height:100px;max-height:300px;overflow-y:auto;padding:10px;">
+    <p class="subtitle">Hello! I'm Bit-Spark AI. Ask me anything about C programming!</p>
+  </div>
+  <form id="bitspark-chat-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+    <textarea id="bitspark-chat-code" class="input" placeholder="Paste your C code here (optional)..." rows="5" style="width:100%;"></textarea>
+<input id="bitspark-chat-input" class="input" placeholder="Ask a question about your C code..." required style="flex:1;min-width:180px;" />
+    <button class="btn btn-primary" type="submit">Send</button>
+  </form>
+</div>
         </main>
       </div>
     </div>
@@ -1352,6 +1365,34 @@ async function moveGridPlayer(dx, dy) {
 }
 
 function bindEvents() {
+    const bitsparkForm = document.getElementById("bitspark-chat-form");
+  if (bitsparkForm) {
+    bitsparkForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("bitspark-chat-input");
+      const messages = document.getElementById("bitspark-messages");
+      const question = input.value.trim();
+      const code = document.getElementById("bitspark-chat-code")?.value.trim() || "";
+      if (!question) return;
+
+      messages.innerHTML += `<p><strong>You:</strong> ${escapeHtml(question)}</p>`;
+      input.value = "";
+      messages.innerHTML += `<p id="bitspark-loading">⚡ Bit-Spark is thinking...</p>`;
+
+      try {
+        const res = await apiFetch("/api/ai/chat", {
+          method: "POST",
+          body: JSON.stringify({ question, code }),
+        });
+        document.getElementById("bitspark-loading")?.remove();
+        messages.innerHTML += `<p><strong>Bit-Spark AI:</strong> ${escapeHtml(res.reply)}</p>`;
+      } catch (err) {
+        document.getElementById("bitspark-loading")?.remove();
+        messages.innerHTML += `<p>Sorry, AI is temporarily unavailable.</p>`;
+      }
+      messages.scrollTop = messages.scrollHeight;
+    };
+  }  
   document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
     btn.onclick = () => { state.authMode = btn.dataset.authMode; render(); };
   });

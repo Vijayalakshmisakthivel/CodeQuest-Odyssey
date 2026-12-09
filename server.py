@@ -123,6 +123,15 @@ class CodeQuestHandler(BaseHTTPRequestHandler):
             return None
         return user
 
+    def _require_admin(self) -> Optional[Dict[str, Any]]:
+        user = self._require_user()
+        if not user:
+            return None
+        if user.get("role") != "admin":
+            self._send_json(403, {"error": "Admin access only."})
+            return None
+        return user
+
     def do_OPTIONS(self):
         self.send_response(204)
         self._cors_headers()
@@ -133,6 +142,13 @@ class CodeQuestHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
+        
+        if path == "/api/admin/analytics":
+            admin = self._require_admin()
+            if not admin:
+                return
+            self._send_json(200, db.get_admin_analytics())
+            return
 
         if path in ("/health", "/api/health"):
             self._send_json(200, {"status": "ok", "service": "codequest-odyssey", "language": "C"})
@@ -253,6 +269,22 @@ class CodeQuestHandler(BaseHTTPRequestHandler):
                 self._send_json(400, {"error": err})
             else:
                 self._send_json(201, res)
+            return
+        if path == "/api/admin/login":
+            res, err = db.login_user(
+                str(data.get("identifier", "")),
+                str(data.get("password", ""))
+            )
+            if err:
+                self._send_json(401, {"error": "Invalid admin credentials."})
+                return
+
+            if res["user"].get("role") != "admin":
+                db.logout_token(res["token"])
+                self._send_json(403, {"error": "Admin access only."})
+                return
+
+            self._send_json(200, res)
             return
 
         if path == "/api/auth/login":
@@ -430,6 +462,16 @@ class CodeQuestHandler(BaseHTTPRequestHandler):
             res = ai_assistant.generate_practice(int(data.get("level_number", 1)))
             self._send_json(200, res)
             return
+        
+        # Bit-Spark AI Chat API
+        if path == "/api/ai/chat":
+            res = ai_assistant.chat_with_bitspark(
+                str(data.get("question", "")),
+                str(data.get("code", "")),
+            )
+            self._send_json(200, res)
+            return
+
 
         # Support tickets
         if path in ("/support", "/api/support"):

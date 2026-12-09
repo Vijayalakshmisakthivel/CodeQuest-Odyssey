@@ -27,10 +27,10 @@ def _call_gemini(prompt: str) -> Optional[str]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 450},
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 1500},
     }
     req = urllib.request.Request(
         url,
@@ -39,14 +39,19 @@ def _call_gemini(prompt: str) -> Optional[str]:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
+        with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             candidates = data.get("candidates", [])
             if candidates:
                 parts = candidates[0].get("content", {}).get("parts", [])
                 if parts:
                     return parts[0].get("text", "").strip()
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+    except Exception as exc:
+        print("Gemini error type:", type(exc).__name__)
+        print("Gemini error code:", getattr(exc, "code", "N/A"))
+        print("Gemini error reason:", getattr(exc, "reason", "N/A"))
+        if isinstance(exc, urllib.error.HTTPError):
+            print("Gemini error details:", exc.read().decode("utf-8", errors="replace"))
         return None
     return None
 
@@ -377,4 +382,61 @@ def recommend_activities(user: Dict[str, Any], progress_list: List[Dict[str, Any
     return {
         "summary": f"Cyra-C telemetry for {user.get('username', 'Ranger')}: {len(completed_nums)}/10 C chapters mastered.",
         "recommendations": recs[:3],
+    }
+
+def chat_with_bitspark(question: str, code: str = "") -> Dict[str, Any]:
+    question = question.strip()
+    code = code.strip()
+
+    if not question:
+        return {
+            "source": "bitspark",
+            "reply": "Please ask me a C programming question!"
+        }
+
+    prompt = f"""
+You are Bit-Spark AI, an expert and friendly C programming tutor
+inside CodeQuest Odyssey.
+
+IMPORTANT RULES:
+1. Answer questions ONLY about C programming.
+2. Explain concepts in simple beginner-friendly English.
+3. Explain C code line by line when requested.
+4. Predict program output with explanation.
+5. If code contains errors, identify the errors and explain why.
+6. Provide a complete corrected C program when code is incorrect.
+7. If code is correct, confirm it and explain its working.
+8. Suggest improvements and safe code optimization.
+9. Generate C programming quizzes when requested.
+10. Never invent compiler results.
+11. For unrelated topics, politely say you can only help with C programming.
+
+Student question:
+{question}
+
+Student C code:
+{code if code else "No code provided."}
+RESPONSE FORMAT RULES:
+1. Keep answers concise but complete.
+2. For quiz requests, provide exactly the number of questions requested.
+3. Include all options, correct answers, and short explanations.
+4. Never stop in the middle of a question or explanation.
+5. If the answer is too long, shorten explanations instead of omitting questions.
+6. For continuation requests, continue from the requested question number.
+7. Always finish the response properly.
+
+Give a clear, helpful, complete answer.
+"""
+
+    reply = _call_gemini(prompt)
+
+    if reply:
+        return {
+            "source": "gemini",
+            "reply": reply
+        }
+
+    return {
+        "source": "bitspark",
+        "reply": "AI service is temporarily unavailable. Please check the Gemini API connection and try again."
     }
