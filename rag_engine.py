@@ -1,17 +1,21 @@
 from pathlib import Path
 import pickle
+import os
 
 import chromadb
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from curriculum_c import LEVELS
 
-
-# All RAG data is stored on D drive
-DB_PATH = r"D:\CodeQuest-RAG-Data\chroma_db"
-VECTORIZER_PATH = Path(
-    r"D:\CodeQuest-RAG-Data\tfidf_vectorizer.pkl"
+# RAG storage path for local and cloud deployment
+DATA_DIR = Path(
+    os.getenv("RAG_DATA_DIR", r"D:\CodeQuest-RAG-Data")
 )
+
+DB_PATH = str(DATA_DIR / "chroma_db")
+VECTORIZER_PATH = DATA_DIR / "tfidf_vectorizer.pkl"
+
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 Path(DB_PATH).mkdir(parents=True, exist_ok=True)
 
