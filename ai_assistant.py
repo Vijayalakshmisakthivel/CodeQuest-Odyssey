@@ -384,6 +384,24 @@ def recommend_activities(user: Dict[str, Any], progress_list: List[Dict[str, Any
         "recommendations": recs[:3],
     }
 
+def get_local_rag_context(question: str) -> str:
+    """Retrieve relevant C programming content from local RAG."""
+    try:
+        from rag_engine import search_curriculum
+
+        results = search_curriculum(question, n_results=2)
+
+        documents = results.get("documents", [[]])[0]
+
+        if not documents:
+            return ""
+
+        return "\n\n".join(documents)
+
+    except Exception as error:
+        print(f"Local RAG error: {error}")
+        return ""
+
 def chat_with_bitspark(question: str, code: str = "") -> Dict[str, Any]:
     question = question.strip()
     code = code.strip()
@@ -393,8 +411,13 @@ def chat_with_bitspark(question: str, code: str = "") -> Dict[str, Any]:
             "source": "bitspark",
             "reply": "Please ask me a C programming question!"
         }
-
+    rag_context = get_local_rag_context(question)
     prompt = f"""
+    Use the following retrieved curriculum context when it is relevant.
+Do not invent information beyond the context when answering curriculum-specific questions.
+
+Retrieved curriculum context:
+{rag_context}
 You are Bit-Spark AI, an expert and friendly C programming tutor
 inside CodeQuest Odyssey.
 
@@ -436,7 +459,16 @@ Give a clear, helpful, complete answer.
             "reply": reply
         }
 
+    if rag_context:
+        return {
+            "source": "local_rag",
+            "reply": (
+                "I found relevant information in the CodeQuest C curriculum:\n\n"
+                + rag_context
+            )
+        }
+
     return {
         "source": "bitspark",
-        "reply": "AI service is temporarily unavailable. Please check the Gemini API connection and try again."
+        "reply": "I couldn't find relevant information in the local C curriculum. Please try another C programming question."
     }
