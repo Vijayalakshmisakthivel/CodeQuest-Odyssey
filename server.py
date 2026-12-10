@@ -149,6 +149,28 @@ class CodeQuestHandler(BaseHTTPRequestHandler):
                 return
             self._send_json(200, db.get_admin_analytics())
             return
+        
+        
+        if path == "/api/rag-test":
+            try:
+                from rag_engine import search_curriculum
+
+                results = search_curriculum("Explain loops in C", n_results=1)
+                documents = results.get("documents", [[]])[0]
+                metadatas = results.get("metadatas", [[]])[0]
+
+                self._send_json(200, {
+                    "rag_status": "working",
+                    "result_count": len(documents),
+                    "topic": metadatas[0]["topic"] if metadatas else None,
+                    "level": metadatas[0]["level_number"] if metadatas else None
+                })
+            except Exception as error:
+                self._send_json(500, {
+                    "rag_status": "error",
+                    "message": str(error)
+                })
+            return
 
         if path in ("/health", "/api/health"):
             self._send_json(200, {"status": "ok", "service": "codequest-odyssey", "language": "C"})
