@@ -8,9 +8,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from curriculum_c import LEVELS
 
 # RAG storage path for local and cloud deployment
-DATA_DIR = Path(
-    os.getenv("RAG_DATA_DIR", r"D:\CodeQuest-RAG-Data")
+DEFAULT_DATA_DIR = (
+    r"D:\CodeQuest-RAG-Data"
+    if os.name == "nt"
+    else "/tmp/codequest-rag-data"
 )
+
+DATA_DIR = Path(os.getenv("RAG_DATA_DIR", DEFAULT_DATA_DIR))
 
 DB_PATH = str(DATA_DIR / "chroma_db")
 VECTORIZER_PATH = DATA_DIR / "tfidf_vectorizer.pkl"
